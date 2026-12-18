@@ -697,13 +697,11 @@ export const TestCaseCard: React.FC<TestCaseCardProps> = ({
 
                 <motion.button
                   type="button"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.96 }}
+                  disabled={isLocked}
+                  whileHover={isLocked ? undefined : { scale: 1.02 }}
+                  whileTap={isLocked ? undefined : { scale: 0.96 }}
                   onClick={() => {
-                    if (isLocked) {
-                      onRequestUnlock(testCase.id);
-                      return;
-                    }
+                    if (isLocked) return;
                     const missing: string[] = [];
                     if (testCase.status === 'Not Tested Yet') {
                       missing.push(
@@ -744,13 +742,20 @@ export const TestCaseCard: React.FC<TestCaseCardProps> = ({
                       setExpanded(false);
                     }, 900);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors cursor-pointer ${
-                    justSaved
-                      ? 'bg-emerald-500'
-                      : 'bg-[#1F4D3A] hover:bg-emerald-700'
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors ${
+                    isLocked
+                      ? 'bg-slate-500/50 opacity-50 cursor-not-allowed'
+                      : justSaved
+                      ? 'bg-emerald-500 cursor-pointer'
+                      : 'bg-[#1F4D3A] hover:bg-emerald-700 cursor-pointer'
                   }`}
                 >
-                  {justSaved ? (
+                  {isLocked ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" />
+                      {lang === 'hi' ? 'सबमिट हो चुका' : 'Submitted'}
+                    </>
+                  ) : justSaved ? (
                     <>
                       <Check className="h-3.5 w-3.5" />
                       {lang === 'hi' ? 'सेव हो गया!' : 'Saved!'}

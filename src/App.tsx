@@ -202,6 +202,11 @@ export function App() {
     const existing = testCases.find((c) => c.id === id);
     if (!existing) return;
 
+    // Keep newly-started (draft) cards unlocked until Save / Submit is clicked
+    if (existing.status === 'Not Tested Yet' && patch.status && patch.status !== 'Not Tested Yet') {
+      setUnlockedIds((prev) => ({ ...prev, [id]: true }));
+    }
+
     const autoMeta: Partial<TestCase> = {
       testDate: todayStr(),
     };
