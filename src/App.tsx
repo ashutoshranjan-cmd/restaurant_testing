@@ -426,10 +426,14 @@ export function App() {
           {/* Brand */}
           <div className="flex items-center gap-3">
             <motion.div
-              whileHover={{ rotate: 6, scale: 1.05 }}
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1F4D3A] text-white font-extrabold text-lg shadow-sm"
+              whileHover={{ scale: 1.04 }}
+              className="flex items-center justify-center rounded-xl bg-white/95 px-2.5 py-1 shadow-sm border border-slate-200/80"
             >
-              B
+              <img
+                src="/buyybox-logo.png"
+                alt="BuyyBox"
+                className="h-7 sm:h-8 w-auto object-contain"
+              />
             </motion.div>
             <div>
               <div className="flex items-center gap-2">
