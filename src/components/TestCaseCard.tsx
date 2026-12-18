@@ -341,11 +341,13 @@ export const TestCaseCard: React.FC<TestCaseCardProps> = ({
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {testCase.testedBy && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium opacity-75">
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 text-[11px] font-bold">
                   <User className="h-3 w-3" />
-                  {testCase.testedBy}
+                  {lang === 'hi'
+                    ? `${testCase.testedBy} द्वारा जाँचा गया`
+                    : `Done by ${testCase.testedBy}`}
                 </span>
               )}
               <span
