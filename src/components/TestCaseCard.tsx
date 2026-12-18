@@ -9,7 +9,6 @@ import {
   ChevronDown,
   User,
   Calendar,
-  RefreshCw,
   MessageSquareWarning,
   StickyNote,
   Check,
@@ -26,14 +25,12 @@ import { ImageLightbox } from './ImageLightbox';
 import {
   Language,
   Priority,
-  RecheckStatus,
   TESTER_NAMES,
   TestCase,
   TestStatus,
 } from '../types';
 import {
   PRIORITY_LABELS,
-  RECHECK_LABELS,
   SECTION_LABELS_HI,
   STATUS_LABELS,
   t,
@@ -135,6 +132,7 @@ export const TestCaseCard: React.FC<TestCaseCardProps> = ({
   const [justSaved, setJustSaved] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [imageError, setImageError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [checkedSteps, setCheckedSteps] = useState<Record<number, boolean>>({});
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -151,7 +149,10 @@ export const TestCaseCard: React.FC<TestCaseCardProps> = ({
   const today = new Date().toISOString().slice(0, 10);
   const displayDate = testCase.testDate || today;
   const platform = getTestPlatform(testCase);
-  const isLocked = testCase.status !== 'Not Tested Yet' && !isUnlocked;
+  const isLocked =
+    testCase.status !== 'Not Tested Yet' &&
+    testCase.testedBy.trim() !== '' &&
+    !isUnlocked;
 
   const cardBg = darkMode
     ? 'bg-slate-900/75 backdrop-blur-xl border-slate-800/90 hover:border-emerald-500/40 text-slate-100 shadow-md shadow-black/20'
@@ -544,16 +545,19 @@ export const TestCaseCard: React.FC<TestCaseCardProps> = ({
                 )}
               </AnimatePresence>
 
-              {/* Metadata Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {/* Metadata Row: Checked By & Date */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
                   <label className="flex items-center gap-1 text-[10px] font-semibold opacity-65 mb-1">
                     <User className="h-3 w-3" />
-                    {t(lang, 'testedBy')}
+                    {t(lang, 'testedBy')} <span className="text-rose-500">*</span>
                   </label>
                   <select
                     value={testCase.testedBy}
-                    onChange={(e) => guardedUpdate({ testedBy: e.target.value })}
+                    onChange={(e) => {
+                      setSubmitError(null);
+                      guardedUpdate({ testedBy: e.target.value });
+                    }}
                     className={`w-full rounded-lg border px-2 py-1.5 text-xs ${inputBg}`}
                   >
                     <option value="">
@@ -577,28 +581,6 @@ export const TestCaseCard: React.FC<TestCaseCardProps> = ({
                   >
                     {displayDate}
                   </div>
-                </div>
-
-                <div>
-                  <label className="flex items-center gap-1 text-[10px] font-semibold opacity-65 mb-1">
-                    <RefreshCw className="h-3 w-3" />
-                    {t(lang, 'recheckStatus')}
-                  </label>
-                  <select
-                    value={testCase.recheckStatus}
-                    onChange={(e) =>
-                      guardedUpdate({
-                        recheckStatus: e.target.value as RecheckStatus,
-                      })
-                    }
-                    className={`w-full rounded-lg border px-2 py-1.5 text-xs ${inputBg}`}
-                  >
-                    {(Object.keys(RECHECK_LABELS) as RecheckStatus[]).map((rc) => (
-                      <option key={rc} value={rc}>
-                        {RECHECK_LABELS[rc][lang]}
-                      </option>
-                    ))}
-                  </select>
                 </div>
               </div>
 
@@ -687,6 +669,13 @@ export const TestCaseCard: React.FC<TestCaseCardProps> = ({
                 )}
               </div>
 
+              {/* Validation Error Message */}
+              {submitError && (
+                <div className="rounded-xl border border-rose-500/40 bg-rose-500/15 px-3 py-2 text-xs font-semibold text-rose-600 dark:text-rose-300">
+                  {submitError}
+                </div>
+              )}
+
               {/* Reset + Save / Submit Buttons */}
               <div className="pt-2 border-t border-current/10 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -704,17 +693,6 @@ export const TestCaseCard: React.FC<TestCaseCardProps> = ({
                       {lang === 'hi' ? 'रीसेट करें' : 'Reset / Undo'}
                     </button>
                   )}
-                  <span className="text-[11px] opacity-60">
-                    {testCase.status === 'Not Tested Yet'
-                      ? lang === 'hi'
-                        ? 'कृपया ऊपर से नतीजा चुनें (जैसे Working)'
-                        : 'Tip: Pick a result above (e.g. Working)'
-                      : !testCase.testedBy
-                      ? lang === 'hi'
-                        ? 'कृपया अपना नाम चुनें'
-                        : 'Tip: Select your name in Checked By'
-                      : ''}
-                  </span>
                 </div>
 
                 <motion.button
@@ -726,6 +704,38 @@ export const TestCaseCard: React.FC<TestCaseCardProps> = ({
                       onRequestUnlock(testCase.id);
                       return;
                     }
+                    const missing: string[] = [];
+                    if (testCase.status === 'Not Tested Yet') {
+                      missing.push(
+                        lang === 'hi'
+                          ? 'नतीजा (Working / Not Working / Half Working / Cannot Test)'
+                          : 'Result (Working / Not Working / Half Working / Cannot Test)'
+                      );
+                    }
+                    const allStepsChecked = stepLines.every((_, idx) => Boolean(checkedSteps[idx]));
+                    if (!allStepsChecked) {
+                      missing.push(
+                        lang === 'hi'
+                          ? 'सभी स्टेप्स चेक करें'
+                          : 'All "What To Do (Steps)" checkboxes'
+                      );
+                    }
+                    if (!testCase.testedBy.trim()) {
+                      missing.push(lang === 'hi' ? 'आपका नाम (Checked By)' : 'Your Name (Checked By)');
+                    }
+                    if (needsReason && !testCase.reason.trim()) {
+                      missing.push(
+                        lang === 'hi' ? 'क्या गड़बड़ हुई? (कारण)' : 'What Went Wrong? (Reason)'
+                      );
+                    }
+                    if (missing.length > 0) {
+                      setSubmitError(
+                        (lang === 'hi' ? 'कृपया यह भरें: ' : 'Please complete: ') +
+                          missing.join(', ')
+                      );
+                      return;
+                    }
+                    setSubmitError(null);
                     onUpdate(testCase.id, { testDate: displayDate }, testCase.status === 'Working');
                     onLockCard(testCase.id);
                     setJustSaved(true);

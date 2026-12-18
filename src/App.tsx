@@ -671,8 +671,6 @@ export function App() {
             onStatusChange={setSelectedStatus}
             selectedPriority={selectedPriority}
             onPriorityChange={setSelectedPriority}
-            selectedRecheck={selectedRecheck}
-            onRecheckChange={setSelectedRecheck}
             selectedTester={selectedTester}
             onTesterChange={setSelectedTester}
             quickPreset={quickPreset}

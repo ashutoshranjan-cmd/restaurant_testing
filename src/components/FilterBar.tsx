@@ -6,7 +6,6 @@ import {
   X,
   Flame,
   Bug,
-  RefreshCw,
   Globe,
   Smartphone,
 } from 'lucide-react';
@@ -15,13 +14,11 @@ import {
   PlatformFilter,
   Priority,
   QuickPreset,
-  RecheckStatus,
   TESTER_NAMES,
   TestStatus,
 } from '../types';
 import {
   PRIORITY_LABELS,
-  RECHECK_LABELS,
   SECTION_LABELS_HI,
   SECTIONS_LIST,
   STATUS_LABELS,
@@ -37,8 +34,6 @@ interface FilterBarProps {
   onStatusChange: (v: string) => void;
   selectedPriority: string;
   onPriorityChange: (v: string) => void;
-  selectedRecheck: string;
-  onRecheckChange: (v: string) => void;
   selectedTester: string;
   onTesterChange: (v: string) => void;
   quickPreset: QuickPreset;
@@ -61,8 +56,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   onStatusChange,
   selectedPriority,
   onPriorityChange,
-  selectedRecheck,
-  onRecheckChange,
   selectedTester,
   onTesterChange,
   quickPreset,
@@ -95,18 +88,12 @@ export const FilterBar: React.FC<FilterBarProps> = ({
       label: t(lang, 'presetBugs'),
       icon: <Bug className="h-3.5 w-3.5 text-rose-500" />,
     },
-    {
-      id: 'needs_recheck',
-      label: t(lang, 'presetRecheck'),
-      icon: <RefreshCw className="h-3.5 w-3.5 text-sky-500" />,
-    },
   ];
 
   const hasActiveFilters =
     selectedSection !== 'all' ||
     selectedStatus !== 'all' ||
     selectedPriority !== 'all' ||
-    selectedRecheck !== 'all' ||
     selectedTester !== 'all' ||
     platformFilter !== 'all' ||
     quickPreset !== 'all';
@@ -286,22 +273,6 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               {t(lang, 'clearFilters')}
             </button>
           )}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <span className="opacity-65">{t(lang, 'filterRecheck')}:</span>
-          <select
-            value={selectedRecheck}
-            onChange={(e) => onRecheckChange(e.target.value)}
-            className={`rounded-lg border px-2 py-1 text-xs focus:outline-none ${inputBg}`}
-          >
-            <option value="all">{t(lang, 'allRechecks')}</option>
-            {(Object.keys(RECHECK_LABELS) as RecheckStatus[]).map((rc) => (
-              <option key={rc} value={rc}>
-                {RECHECK_LABELS[rc][lang]}
-              </option>
-            ))}
-          </select>
         </div>
       </div>
     </div>
