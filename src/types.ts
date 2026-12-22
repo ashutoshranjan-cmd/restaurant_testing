@@ -15,7 +15,7 @@ export type RecheckStatus =
 
 export type Language = 'en' | 'hi';
 
-export const TESTER_NAMES = ['Deepak', 'Kajal', 'Shivangi', 'Suraj'] as const;
+export const TESTER_NAMES = ['Deepak', 'Kajal', 'Sadhna', 'Shivangi', 'Suraj'] as const;
 export type TesterName = (typeof TESTER_NAMES)[number];
 
 export interface TestCase {
