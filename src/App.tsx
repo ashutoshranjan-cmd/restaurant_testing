@@ -557,6 +557,18 @@ export function App() {
                           129.121.169.30:8080
                           <ExternalLink className="h-3 w-3" />
                         </a>
+                        <div className="mt-1 ml-5">
+                          यूज़र मैनुअल / गाइड लिंक:{' '}
+                          <a
+                            href="https://restaurant-testing-mu.vercel.app/"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 font-mono font-bold underline text-emerald-600 dark:text-emerald-300 hover:opacity-80"
+                          >
+                            https://restaurant-testing-mu.vercel.app/
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        </div>
                       </li>
                       <li>हर कार्ड में &quot;क्या करना है&quot; स्टेप्स पढ़ें और वेबसाइट पर चेक करें।</li>
                       <li>नतीजा चुनें (सही चल रहा है, काम नहीं कर रहा, आधा सही, या टेस्ट नहीं हो सकता) और कार्ड के अंदर &quot;चेक करने वाला&quot; में अपना नाम चुनें।</li>
@@ -575,6 +587,18 @@ export function App() {
                           129.121.169.30:8080
                           <ExternalLink className="h-3 w-3" />
                         </a>
+                        <div className="mt-1 ml-5">
+                          User Manual Testing Link:{' '}
+                          <a
+                            href="https://restaurant-testing-mu.vercel.app/"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 font-mono font-bold underline text-emerald-600 dark:text-emerald-300 hover:opacity-80"
+                          >
+                            https://restaurant-testing-mu.vercel.app/
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        </div>
                       </li>
                       <li>Follow the &quot;What To Do (Steps)&quot; inside each test card on the website.</li>
                       <li>Click Working, Not Working, Half Working, or Cannot Test, and select your name in &quot;Checked By&quot; inside the card.</li>
