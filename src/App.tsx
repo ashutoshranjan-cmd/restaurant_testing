@@ -560,12 +560,12 @@ export function App() {
                         <div className="mt-1 ml-5">
                           यूज़र मैनुअल / गाइड लिंक:{' '}
                           <a
-                            href="https://restaurant-testing-mu.vercel.app/"
+                            href="https://buyybox-user-mannual.vercel.app/?manual=restaurant"
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center gap-1 font-mono font-bold underline text-emerald-600 dark:text-emerald-300 hover:opacity-80"
                           >
-                            https://restaurant-testing-mu.vercel.app/
+                            https://buyybox-user-mannual.vercel.app/?manual=restaurant
                             <ExternalLink className="h-3 w-3" />
                           </a>
                         </div>
@@ -588,14 +588,14 @@ export function App() {
                           <ExternalLink className="h-3 w-3" />
                         </a>
                         <div className="mt-1 ml-5">
-                          User Manual Testing Link:{' '}
+                          User Manual Link:{' '}
                           <a
-                            href="https://restaurant-testing-mu.vercel.app/"
+                            href="https://buyybox-user-mannual.vercel.app/?manual=restaurant"
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center gap-1 font-mono font-bold underline text-emerald-600 dark:text-emerald-300 hover:opacity-80"
                           >
-                            https://restaurant-testing-mu.vercel.app/
+                            https://buyybox-user-mannual.vercel.app/?manual=restaurant
                             <ExternalLink className="h-3 w-3" />
                           </a>
                         </div>
