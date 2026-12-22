@@ -15,6 +15,7 @@ export const SECTIONS_LIST = [
   '12. Owner - Dine In Reservations',
   '13. Admin - Reservations & Reports',
   '14. Website & App Synchronisation',
+  '15. Seller FAQ & Video Verification',
 ] as const;
 
 export const SECTION_LABELS_HI: Record<string, string> = {
@@ -32,6 +33,7 @@ export const SECTION_LABELS_HI: Record<string, string> = {
   '12. Owner - Dine In Reservations': '12. मालिक - डाइन-इन बुकिंग प्रबंधन',
   '13. Admin - Reservations & Reports': '13. एडमिन - बुकिंग और रिपोर्ट',
   '14. Website & App Synchronisation': '14. वेबसाइट और ऐप सिंक',
+  '15. Seller FAQ & Video Verification': '15. सेलर FAQ और वीडियो जाँच',
 };
 
 export const STATUS_LABELS: Record<TestStatus, { en: string; hi: string }> = {
@@ -79,7 +81,7 @@ export const UI_TEXT = {
     passRate: 'Passed',
     testedRate: 'Checked',
     sectionProgress: 'Section-Wise Progress',
-    allSections: 'All Sections (179)',
+    allSections: 'All Sections (186)',
     searchPlaceholder: '',
     filterStatus: 'Result',
     filterPriority: 'Importance',
@@ -170,7 +172,7 @@ export const UI_TEXT = {
     passRate: 'पास',
     testedRate: 'चेक हुआ',
     sectionProgress: 'सेक्शन के अनुसार प्रगति',
-    allSections: 'सभी सेक्शन (179)',
+    allSections: 'सभी सेक्शन (186)',
     searchPlaceholder: '',
     filterStatus: 'नतीजा',
     filterPriority: 'ज़रुरी स्तर',
