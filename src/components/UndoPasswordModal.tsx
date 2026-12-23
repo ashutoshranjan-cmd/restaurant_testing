@@ -11,7 +11,7 @@ interface UndoPasswordModalProps {
   onCancel: () => void;
 }
 
-const SUPER_PASSWORD = 'Kumarashu@493';
+const SUPER_PASSWORD = 'Deepak@123';
 
 export const UndoPasswordModal: React.FC<UndoPasswordModalProps> = ({
   open,
