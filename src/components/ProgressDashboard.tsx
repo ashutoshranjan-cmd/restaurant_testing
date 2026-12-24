@@ -9,9 +9,12 @@ import {
   ChevronDown,
   ChevronUp,
   Trophy,
+  Globe,
+  Smartphone,
 } from 'lucide-react';
 import { Language, TestCase } from '../types';
 import { SECTION_LABELS_HI, SECTIONS_LIST, t } from '../i18n';
+import { getTestPlatform } from '../lib/platform';
 
 interface ProgressDashboardProps {
   testCases: TestCase[];
@@ -49,7 +52,20 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
 
   const ringRadius = 26;
   const ringCircumference = 2 * Math.PI * ringRadius;
-  const ringOffset = ringCircumference - (passRateNum / 100) * ringCircumference;
+
+  const webCases = testCases.filter((c) => getTestPlatform(c) === 'web');
+  const webTotal = webCases.length;
+  const webWorking = webCases.filter((c) => c.status === 'Working').length;
+  const webChecked = webCases.filter((c) => c.status !== 'Not Tested Yet').length;
+  const webPassNum = webTotal > 0 ? (webWorking / webTotal) * 100 : 0;
+  const webOffset = ringCircumference - (webPassNum / 100) * ringCircumference;
+
+  const appCases = testCases.filter((c) => getTestPlatform(c) === 'app');
+  const appTotal = appCases.length;
+  const appWorking = appCases.filter((c) => c.status === 'Working').length;
+  const appChecked = appCases.filter((c) => c.status !== 'Not Tested Yet').length;
+  const appPassNum = appTotal > 0 ? (appWorking / appTotal) * 100 : 0;
+  const appOffset = ringCircumference - (appPassNum / 100) * ringCircumference;
 
   const cardBg = darkMode
     ? 'bg-slate-900/75 backdrop-blur-xl border-emerald-500/20 text-slate-100 shadow-lg shadow-black/30'
@@ -87,42 +103,105 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
               </span>
             </div>
             <p className="text-xs opacity-65 mt-0.5">
-              {t(lang, 'testedRate')}: <span className="font-mono font-bold">{completionRate}%</span> ({testedCount}/{total})
+              {t(lang, 'testedRate')}: <span className="font-mono font-bold">{completionRate}%</span> ({testedCount}/{total}) •{' '}
+              {t(lang, 'passRate')}: <span className="font-mono font-bold">{passRate}%</span>
             </p>
           </div>
         </div>
 
-        {/* Animated Circular Pass Rate Gauge */}
-        <div className="flex items-center gap-3">
-          <div className="relative flex items-center justify-center h-16 w-16">
-            <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64">
-              <circle
-                cx="32"
-                cy="32"
-                r={ringRadius}
-                fill="none"
-                strokeWidth="6"
-                className={darkMode ? 'stroke-slate-800' : 'stroke-slate-200'}
-              />
-              <motion.circle
-                cx="32"
-                cy="32"
-                r={ringRadius}
-                fill="none"
-                strokeWidth="6"
-                strokeLinecap="round"
-                strokeDasharray={ringCircumference}
-                initial={{ strokeDashoffset: ringCircumference }}
-                animate={{ strokeDashoffset: ringOffset }}
-                transition={{ type: 'spring', stiffness: 90, damping: 18 }}
-                className="stroke-emerald-500"
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-xs font-extrabold font-mono leading-none">
-                {passRate}%
-              </span>
-              <span className="text-[9px] opacity-60 uppercase">{t(lang, 'passRate')}</span>
+        {/* Separate Web & App Circular Progress Rings */}
+        <div className="flex flex-wrap items-center gap-4">
+          {/* Web Circular Progress */}
+          <div className="flex items-center gap-2.5 rounded-2xl border border-sky-500/25 bg-sky-500/5 px-3 py-1.5">
+            <div className="relative flex items-center justify-center h-16 w-16 shrink-0">
+              <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64">
+                <circle
+                  cx="32"
+                  cy="32"
+                  r={ringRadius}
+                  fill="none"
+                  strokeWidth="6"
+                  className={darkMode ? 'stroke-slate-800' : 'stroke-slate-200'}
+                />
+                <motion.circle
+                  cx="32"
+                  cy="32"
+                  r={ringRadius}
+                  fill="none"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray={ringCircumference}
+                  initial={{ strokeDashoffset: ringCircumference }}
+                  animate={{ strokeDashoffset: webOffset }}
+                  transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+                  className="stroke-sky-500"
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-xs font-extrabold font-mono leading-none">
+                  {webPassNum.toFixed(1)}%
+                </span>
+                <span className="text-[9px] opacity-65 uppercase">WEB</span>
+              </div>
+            </div>
+            <div className="text-xs leading-tight">
+              <div className="font-bold flex items-center gap-1 text-sky-600 dark:text-sky-400">
+                <Globe className="h-3.5 w-3.5" />
+                {lang === 'hi' ? 'वेब टेस्ट' : 'Web Tests'}
+              </div>
+              <div className="font-mono text-[11px] opacity-75 mt-0.5">
+                {webWorking}/{webTotal} {t(lang, 'working')}
+              </div>
+              <div className="font-mono text-[10px] opacity-55">
+                {webChecked}/{webTotal} {t(lang, 'testedRate')}
+              </div>
+            </div>
+          </div>
+
+          {/* App Circular Progress */}
+          <div className="flex items-center gap-2.5 rounded-2xl border border-violet-500/25 bg-violet-500/5 px-3 py-1.5">
+            <div className="relative flex items-center justify-center h-16 w-16 shrink-0">
+              <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64">
+                <circle
+                  cx="32"
+                  cy="32"
+                  r={ringRadius}
+                  fill="none"
+                  strokeWidth="6"
+                  className={darkMode ? 'stroke-slate-800' : 'stroke-slate-200'}
+                />
+                <motion.circle
+                  cx="32"
+                  cy="32"
+                  r={ringRadius}
+                  fill="none"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray={ringCircumference}
+                  initial={{ strokeDashoffset: ringCircumference }}
+                  animate={{ strokeDashoffset: appOffset }}
+                  transition={{ type: 'spring', stiffness: 90, damping: 18 }}
+                  className="stroke-violet-500"
+                />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-xs font-extrabold font-mono leading-none">
+                  {appPassNum.toFixed(1)}%
+                </span>
+                <span className="text-[9px] opacity-65 uppercase">APP</span>
+              </div>
+            </div>
+            <div className="text-xs leading-tight">
+              <div className="font-bold flex items-center gap-1 text-violet-600 dark:text-violet-400">
+                <Smartphone className="h-3.5 w-3.5" />
+                {lang === 'hi' ? 'ऐप टेस्ट' : 'App Tests'}
+              </div>
+              <div className="font-mono text-[11px] opacity-75 mt-0.5">
+                {appWorking}/{appTotal} {t(lang, 'working')}
+              </div>
+              <div className="font-mono text-[10px] opacity-55">
+                {appChecked}/{appTotal} {t(lang, 'testedRate')}
+              </div>
             </div>
           </div>
         </div>

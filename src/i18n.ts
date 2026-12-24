@@ -17,6 +17,10 @@ export const SECTIONS_LIST = [
   '14. Website & App Synchronisation',
   '15. Seller FAQ & Video Verification',
   '16. Order & Booking Alert Sounds',
+  '17. Restaurant Partner App',
+  '18. BuyyBox Customer App',
+  '19. BuyyBox Delivery App',
+  '20. Cross-Platform Integration',
 ] as const;
 
 export const SECTION_LABELS_HI: Record<string, string> = {
@@ -36,6 +40,10 @@ export const SECTION_LABELS_HI: Record<string, string> = {
   '14. Website & App Synchronisation': '14. वेबसाइट और ऐप सिंक',
   '15. Seller FAQ & Video Verification': '15. सेलर FAQ और वीडियो जाँच',
   '16. Order & Booking Alert Sounds': '16. ऑर्डर और बुकिंग अलर्ट साउंड',
+  '17. Restaurant Partner App': '17. रेस्टोरेंट पार्टनर ऐप',
+  '18. BuyyBox Customer App': '18. BuyyBox ग्राहक ऐप',
+  '19. BuyyBox Delivery App': '19. BuyyBox डिलीवरी ऐप',
+  '20. Cross-Platform Integration': '20. क्रॉस-प्लेटफ़ॉर्म एकीकरण',
 };
 
 export const STATUS_LABELS: Record<TestStatus, { en: string; hi: string }> = {
@@ -83,7 +91,7 @@ export const UI_TEXT = {
     passRate: 'Passed',
     testedRate: 'Checked',
     sectionProgress: 'Section-Wise Progress',
-    allSections: 'All Sections (222)',
+    allSections: 'All Sections (354)',
     searchPlaceholder: '',
     filterStatus: 'Result',
     filterPriority: 'Importance',
@@ -174,7 +182,7 @@ export const UI_TEXT = {
     passRate: 'पास',
     testedRate: 'चेक हुआ',
     sectionProgress: 'सेक्शन के अनुसार प्रगति',
-    allSections: 'सभी सेक्शन (222)',
+    allSections: 'सभी सेक्शन (354)',
     searchPlaceholder: '',
     filterStatus: 'नतीजा',
     filterPriority: 'ज़रुरी स्तर',

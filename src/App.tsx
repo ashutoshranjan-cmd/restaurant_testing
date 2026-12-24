@@ -38,6 +38,7 @@ import { FilterBar } from './components/FilterBar';
 import { TestCaseCard } from './components/TestCaseCard';
 import { BossReportView } from './components/BossReportView';
 import { UndoPasswordModal } from './components/UndoPasswordModal';
+import { FestiveBanner } from './components/FestiveBanner';
 
 const STORAGE_KEY = 'buyybox_qa_test_cases_v1';
 const LANG_KEY = 'buyybox_qa_lang';
@@ -524,6 +525,9 @@ export function App() {
 
       {/* Main Content */}
       <main className="relative z-10 w-full px-3 sm:px-6 py-5 space-y-5">
+        {/* Christmas & New Year Animated Banner */}
+        <FestiveBanner lang={lang} darkMode={darkMode} />
+
         {/* Instructions Banner (Shown by default!) */}
         <AnimatePresence>
           {showGuide && (
